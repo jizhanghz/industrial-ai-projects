@@ -28,4 +28,4 @@ jobs:
         run: |
           set -euo pipefail
           cd repo/downloads
-          gh release create v3.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "跟我用 AI 做项目 · 8 套工业 AI 系统 V3.0" --notes-file ../RELEASE.md ./*.7z ./qwen*.gguf ./Qwen-LICENSE.txt ./SHA256SUMS.txt
+          gh release create v3.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "跟我用 AI 做项目 · 8 套工业 AI 系统 V3.1" --notes-file ../RELEASE.md ./*.7z ./qwen*.gguf ./Qwen-LICENSE.txt ./SHA256SUMS.txt

@@ -1,5 +1,7 @@
 **[专栏导读](https://blog.csdn.net/weixin_51988935/article/details/173154391) · [CSDN 专栏](https://blog.csdn.net/weixin_51988935/category_13234160.html)**
 
+**V3.1 更新**　修复第 02 期旧表迁移测试在 Windows 上有时未释放临时文件的问题。其余主包与 V3.0 一致，旧版读者只需重新下载 02 主包，口令不变。
+
 按项目选一个 .7z 文件，用 7-Zip 和相应上下篇文末的口令解压。请先确认对应正文和资料领取说明已经上线。不要在公开评论、Issue 或截图中披露口令。GitHub 自动附加的 Source code 只包含仓库快照。
 
 |期数|实训内容|加密包文件名|
@@ -18,3 +20,5 @@
 Windows 64 位，CPython 3.10 至 3.12，建议使用 3.10。首次安装依赖需要网络，使用可写目录，打开 `00-交付手册.html`，再双击 `启动系统.bat`。先查看本期说明中的样例和运行条件。PowerShell 下可运行 `Get-FileHash .\02-InkCheck-V3.7z` 与 `SHA256SUMS.txt` 中对应条目逐字核对。
 
 模型来自 [Qwen 官方固定版本](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67)，Copyright 2024 Alibaba Cloud，原始权重未修改，Apache License 2.0 见 Qwen-LICENSE.txt。各项目依赖、教学样图的来源和处理方式详见各包内说明。项目仅供学习与复现实验，未提供工业现场验收或安全保证。
+
+[下篇配套练习](https://github.com/jizhanghz/industrial-ai-projects/tree/main/labs) · [免费阈值实验](https://github.com/jizhanghz/industrial-ai-projects/blob/main/examples/screw_review.py)
