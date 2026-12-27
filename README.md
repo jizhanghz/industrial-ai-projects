@@ -25,6 +25,16 @@
 |07|生产异常分析智能体 · 工具调用与复核|[上 · 工具选择](https://blog.csdn.net/weixin_51988935/article/details/170774462) / [下 · 证据校验](https://blog.csdn.net/weixin_51988935/article/details/170733447)|[主工程](https://github.com/jizhanghz/industrial-ai-projects/releases/download/v3.1/07-TraceAgent-V3-Core.7z) · [练习](labs/07-lab.7z)|33 / 3|
 |08|多设备边缘巡检 · 断网补传与对账|[上 · 网关读表](https://blog.csdn.net/weixin_51988935/article/details/170609802) / [下 · 断网对账](https://blog.csdn.net/weixin_51988935/article/details/170614007)|[主工程](https://github.com/jizhanghz/industrial-ai-projects/releases/download/v3.1/08-DialEdge-V3.7z) · [练习](labs/08-lab.7z)|34 / 4|
 
+## 解压前检查文件（可选）
+
+把 [verify_download.py](verify_download.py) 下载到存放压缩包的文件夹，打开该文件夹的终端。脚本只读取本地文件并核对 V3.1 的 SHA-256，不联网，不读取解压密码。只用 Python 标准库。
+
+```powershell
+python verify_download.py 01
+```
+
+把 01 换成你的期号。第一期应显示 2/2，分别是主工程和练习。第 05、06、07 期还会检查模型，应显示 3/3。只学上篇可运行 `python verify_download.py 05 --main-only`，跳过练习，保留模型检查。若文件显示缺少，先核对期号、文件名及浏览器是否自动加了 `(1)`。检查仅说明文件与发布清单是否一致。
+
 ## 第一次运行
 
 **第 05、06、07 期还需要同一份[模型文件](https://github.com/jizhanghz/industrial-ai-projects/releases/download/v3.1/qwen2.5-0.5b-instruct-q4_k_m.gguf)**。下载一次 `qwen2.5-0.5b-instruct-q4_k_m.gguf`，放在各工程的共同上级目录，保留原文件名。启动时程序会自动复制到各自的 model 目录并校验。也可以直接放入项目的 model 目录。三套工程均保留独立副本，请预留磁盘空间。
