@@ -1,0 +1,31 @@
+name: Publish verified V3 teaching assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify project archives and original Qwen model
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" repo
+          test "$(git -C repo rev-parse HEAD)" = "$GITHUB_SHA"
+          cd repo/downloads
+          model=qwen2.5-0.5b-instruct-q4_k_m.gguf
+          curl --fail --location --silent --show-error --retry 3 --output "$model" "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/$model"
+          echo "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db  $model" | sha256sum --check
+          sha256sum --check SHA256SUMS.txt
+          test "$(find . -maxdepth 1 -name '*.7z' | wc -l)" -eq 8
+      - name: Publish V3 release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd repo/downloads
+          gh release create v3.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "跟我用 AI 做项目 · 8 套工业 AI 系统 V3.0" --notes-file ../RELEASE.md ./*.7z ./qwen*.gguf ./Qwen-LICENSE.txt ./SHA256SUMS.txt
